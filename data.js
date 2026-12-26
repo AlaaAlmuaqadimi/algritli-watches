@@ -1,18 +1,37 @@
-/* The twelve watches, in clock order starting at XII. Wording follows the shop's own posts.
-   tone = the deep version of the dial colour that the hero takes on. */
+/* The thirty watches. The first twelve sit on the hero bezel in clock order from XII; photo i is images/watch-i.webp.
+   Descriptions say only what the photo shows. tone = the deep version of the dial colour that the hero takes on.
+   big, wide, broad = larger tiles in the collection. at = where the watch sits in a landscape photo. */
 window.WATCHES = [
-  { n: 'XII',  brand: 'Sergio Tacchini',    kind: 'm', tone: '#121316', ar: 'كرونوغراف بسوار ستيل وإطار تاكيميتر', en: 'Chronograph, steel bracelet, tachymeter bezel' },
-  { n: 'I',    brand: 'Freelook',           kind: 'w', tone: '#0b2218', ar: 'مينا أخضر وسوار ذهبي وإطار مرصّع',    en: 'Green dial, gold bracelet, stone set bezel' },
-  { n: 'II',   brand: 'Santa Barbara Polo', kind: 'm', tone: '#0b1730', ar: 'أسود وروز غولد بسير سيليكون أزرق',    en: 'Black and rose gold, blue silicone strap', wide: true },
-  { n: 'III',  brand: 'Daniel Klein',       kind: 'w', tone: '#2c1a16', ar: 'فضي وروز غولد بإطار مرصّع بالفصوص',   en: 'Silver and rose gold, stone set bezel' },
-  { n: 'IV',   brand: 'Santa Barbara Polo', kind: 'm', tone: '#0c0c0d', ar: 'أسود بالكامل بسوار ستانلس ستيل',      en: 'All black, stainless steel bracelet' },
-  { n: 'V',    brand: 'Freelook Snake',     kind: 'w', tone: '#2b2007', ar: 'سوار ملتف على شكل حنش، فضي وذهبي',    en: 'Coiled snake bracelet in silver and gold', big: true },
-  { n: 'VI',   brand: 'Sergio Tacchini',    kind: 'm', tone: '#0a1d2b', ar: 'كرونوغراف أخضر، ضد الماء والصدأ',     en: 'Green chronograph, water and rust resistant' },
-  { n: 'VII',  brand: 'Freelook',           kind: 'w', tone: '#2d1a0f', ar: 'مينا بلون الصدف وأرقام رومانية',      en: 'Pearl toned dial, Roman numerals' },
-  { n: 'VIII', brand: 'Bigotti',            kind: 'm', tone: '#10211b', ar: 'مينا أخضر وسير جلد أخضر',              en: 'Green dial, green leather strap' },
-  { n: 'IX',   brand: 'Bigotti',            kind: 'w', tone: '#17233d', ar: 'مينا أزرق سماوي وإطار ذهبي',          en: 'Sky blue dial, gold bezel' },
-  { n: 'X',    brand: 'Bigotti',            kind: 'm', tone: '#0c1440', ar: 'كرونوغراف بمينا أزرق وسير جلد بني',   en: 'Chronograph, blue dial, brown leather strap' },
-  { n: 'XI',   brand: 'Daniel Klein',       kind: 'w', tone: '#17171b', ar: 'مينا أبيض وإطار مرصّع، فضي وذهبي',    en: 'White dial, stone set bezel, silver and gold' }
+  { n: 'XII', brand: 'Santa Barbara Polo', kind: 'm', tone: '#111215', ar: 'أوتوماتيك بقلب مكشوف، مينا أسود وسوار ستيل', en: 'Automatic, open heart black dial, steel bracelet' },
+  { n: 'I', brand: 'Freelook', kind: 'w', tone: '#0c2516', ar: 'مينا أخضر، إطار مضلّع مرصّع وسوار ذهبي', en: 'Green dial, faceted stone set bezel, gold bracelet' },
+  { n: 'II', brand: 'Santa Barbara Polo', kind: 'm', tone: '#0b1531', ar: 'متعددة العدادات بمينا كحلي، فضي وروز غولد', en: 'Navy multi dial, steel and rose gold' },
+  { n: 'III', brand: 'Freelook', kind: 'w', tone: '#2b1c10', ar: 'متعددة العدادات بإطار مرصّع وسير أبيض', en: 'Multi dial, stone set gold bezel, white strap', big: true },
+  { n: 'IV', brand: 'Bigotti', kind: 'm', tone: '#13242e', ar: 'مينا مفرّغ يكشف الحركة، وسوار ستيل', en: 'Skeleton dial showing the movement, steel bracelet' },
+  { n: 'V', brand: 'Santa Barbara Polo', kind: 'w', tone: '#2f1d18', ar: 'مينا سلموني وإطار مرصّع وسوار ستيل', en: 'Salmon dial, stone set bezel, steel bracelet' },
+  { n: 'VI', brand: 'Sergio Tacchini', kind: 'm', tone: '#151a2d', ar: 'كرونوغراف بإطار تاكيميتر وسير أزرق', en: 'Chronograph, tachymeter bezel, blue strap' },
+  { n: 'VII', brand: 'Daniel Klein', kind: 'w', tone: '#2a200d', ar: 'ذهبية بإطار مسنّن وأرقام رومانية', en: 'All gold, fluted bezel, Roman numerals' },
+  { n: 'VIII', brand: 'Santa Barbara Polo', kind: 'm', tone: '#10211a', ar: 'علبة برميلية بثلاثة عدادات وسير أسود', en: 'Barrel case, three subdials, black strap' },
+  { n: 'IX', brand: 'Freelook', kind: 'w', tone: '#05271f', ar: 'مينا أخضر بتموّج الصدف وإطار مرصّع', en: 'Pearlescent green dial, stone set bezel' },
+  { n: 'X', brand: 'Bigotti', kind: 'm', tone: '#0c0c0e', ar: 'مينا أسود مفرّغ وعلبة مضلّعة وسوار ستيل', en: 'Black skeleton dial, faceted case, steel bracelet', wide: true },
+  { n: 'XI', brand: 'Daniel Klein', kind: 'w', tone: '#301d19', ar: 'مينا وردي وإطار مسنّن، فضي وروز غولد', en: 'Rose dial, fluted bezel, steel and rose gold' },
+  { brand: 'Santa Barbara Polo', kind: 'm', ar: 'أوتوماتيك بمينا مفرّغ، ومعها سوار جلد في العلبة', en: 'Automatic, skeleton dial, boxed with a leather bracelet' },
+  { brand: 'Freelook Snake', kind: 'w', ar: 'سوار ذهبي يلتف على شكل حنش', en: 'Gold bracelet coiled like a snake', broad: true, at: '64% 50%' },
+  { brand: 'Daniel Klein', kind: 'm', ar: 'متعددة العدادات بمينا داكن وسير جلد بني', en: 'Dark multi dial, brown leather strap' },
+  { brand: 'Freelook', kind: 'w', ar: 'مينا أخضر وسوار ذهبي وإطار مرصّع', en: 'Green dial, gold bracelet, stone set bezel' },
+  { brand: 'Bigotti', kind: 'w', ar: 'أرقام عربية مشرقية وإطار مرصّع وسوار ستيل', en: 'Eastern Arabic numerals, stone set bezel, steel bracelet' },
+  { brand: 'Santa Barbara Polo', kind: 'm', ar: 'مينا أزرق بقلب مكشوف وسوار ستيل', en: 'Blue open heart dial, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا فضي منقوش وإطار مرصّع', en: 'Textured silver dial, stone set bezel' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'ذهبية بإطار مرصّع ونافذة تاريخ', en: 'Gold, stone set bezel, date window' },
+  { brand: 'Santa Barbara Polo', kind: 'm', ar: 'زجاج سافير ومينا فضي وسوار ستيل', en: 'Sapphire crystal, silver dial, steel bracelet' },
+  { brand: 'Freelook', kind: 'w', ar: 'مينا بلون الصدف وسوار من الفصوص', en: 'Pearl toned dial, bracelet of stones', broad: true },
+  { brand: 'Bigotti', kind: 'm', ar: 'متعددة العدادات بعلبة مضلّعة وسوار ستيل', en: 'Multi dial, faceted case, steel bracelet' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا أخضر وإطار مضلّع، فضي وذهبي', en: 'Green dial, faceted bezel, silver and gold' },
+  { brand: 'Santa Barbara Polo', kind: 'w', ar: 'مستطيلة بمينا أبيض، فضي وذهبي', en: 'Rectangular, white dial, silver and gold' },
+  { brand: 'Santa Barbara Polo', kind: 'm', ar: 'مينا أسود وسوار ذهبي، وزجاج بطبقة سافير', en: 'Black dial, gold bracelet, sapphire coated glass' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا أزرق سماوي وإطار ذهبي مسنّن', en: 'Sky blue dial, fluted gold bezel' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا أبيض مشعّ وإطار ذهبي مضلّع', en: 'White sunray dial, faceted gold bezel' },
+  { brand: 'Freelook', kind: 'w', ar: 'ذهبية بمينا زيتي داكن', en: 'All gold, dark olive dial' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مربّعة بمينا فضي، فضي وذهبي', en: 'Square case, silver dial, silver and gold' }
 ];
 
 /* Text the code composes, in both languages. */
@@ -49,10 +68,10 @@ window.EN = {
   h1a: 'Original watches,', h1b: 'two year warranty',
   heroSub: 'International brands for men and women, from the Abnaa Al Gritli shop in Ben Ashour, Tripoli. Gift wrapping is free, and delivery reaches every city in Libya.',
   prev: 'Previous watch', next: 'Next watch', ringLabel: 'Choose a watch from the bezel',
-  heroAll: 'See all the watches', ringHint: 'Turn the bezel or pick a numeral to see another watch.',
-  watchesH: 'Twelve watches from the shop',
-  watchesP: 'Photos and descriptions come from the shop’s Facebook page, December 2026. There are more models in store, and price and availability are confirmed on WhatsApp.',
-  filterLabel: 'Filter watches', fAll: 'All', fWomen: 'Women', fMen: 'Men',
+  heroAll: 'See all the watches', ringHint: 'Drag the bezel to change the watch', spin: 'Automatic rotation',
+  watchesH: 'Thirty watches from the shop',
+  watchesP: 'The photos come from Abnaa Al Gritli. There are more models in store, and price and availability are confirmed on WhatsApp.',
+  filterLabel: 'Filter watches', fAll: 'All', fWomen: 'Women', fMen: 'Men', more: 'Show all 30 watches',
   tagLabel: 'After the sale',
   tagline: 'You buy a good watch once. After that it needs a battery, a bracelet that fits, and hands that know it. All of that is here, in the same place.',
   shopH: 'Care for every part of the watch',

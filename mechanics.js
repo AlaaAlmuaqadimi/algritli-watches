@@ -16,8 +16,8 @@
   }
 
   /* ---------- Rotating bezel ---------- */
-  function bezel(onChange) {
-    const W = window.WATCHES, box = $('bezel'), turn = $('turn'), glass = $('glass'), hero = $('hero');
+  function bezel(onChange, W) {
+    const box = $('bezel'), turn = $('turn'), glass = $('glass'), hero = $('hero');
     turn.innerHTML = `<svg viewBox="0 0 600 600" aria-hidden="true">
       <circle class="flute" cx="300" cy="300" r="291"/>
       <path class="tick" d="${ticks(120, 300, 300, 279, 270, 10)}"/>
@@ -46,29 +46,71 @@
     const to = i => { let d = mod(i - mod(pos)); if (d > 6) d -= 12; if (d) step2(d); };
     const step2 = d => go(pos + d, Math.sign(d));
 
-    $('next').addEventListener('click', () => step(1));
-    $('prev').addEventListener('click', () => step(-1));
+    /* Nobody expects a picture of a bezel to turn, so it shows how: a hand pulls the next numeral up to the marker,
+       then the bezel keeps stepping by itself until someone takes over or it has gone once around. */
+    const coach = $('coach'), spin = $('spin'), live = $('now');
+    let clock = [], playing = false, held = false, seen = true, turns = 0;
+    const later = (f, ms) => clock.push(setTimeout(f, ms));
+    const mode = on => { playing = on; box.classList.toggle('playing', on); spin.setAttribute('aria-pressed', on); live.setAttribute('aria-live', on ? 'off' : 'polite'); };
+    function rest() {
+      clock.forEach(clearTimeout); clock = []; coach.classList.remove('pull'); turn.classList.remove('guided');
+      if (playing) show(mod(pos), 1);
+      mode(false);
+    }
+    const taken = () => { rest(); box.classList.add('touched'); };
+    function tick() {
+      clock = [];
+      if (held || !seen || document.hidden) return later(tick, 500);
+      const guide = turns < 3 && !box.classList.contains('touched'); turns++;
+      if (guide) { coach.classList.remove('pull'); void coach.offsetWidth; coach.classList.add('pull'); }
+      later(() => {
+        pos++; turn.classList.toggle('guided', guide); setRot(-pos * 30);
+        later(() => show(mod(pos), 1), guide ? 560 : 60);
+        later(() => { turn.classList.remove('guided'); if (turns % 12 === 0) rest(); else later(tick, guide ? 2600 : 2900); }, 1200);
+      }, guide ? 640 : 0);
+    }
+    const play = wait => { clock.forEach(clearTimeout); clock = []; mode(true); later(tick, wait); };
+    if (!fx) { spin.disabled = true; spin.setAttribute('aria-hidden', 'true'); } // Only a crown when motion is off
+    spin.addEventListener('click', () => { if (playing) rest(); else { held = false; play(150); } });
+    $('cue').addEventListener('click', () => { taken(); step(1); });
+    $('next').addEventListener('click', () => { taken(); step(1); });
+    $('prev').addEventListener('click', () => { taken(); step(-1); });
+    [box, live.parentNode].forEach(e => {
+      e.addEventListener('pointerenter', v => { if (v.pointerType === 'mouse' && v.target !== spin) held = true; });
+      e.addEventListener('pointerleave', () => { held = false; });
+      e.addEventListener('focusin', v => { if (v.target.matches(':focus-visible')) held = true; });
+      e.addEventListener('focusout', () => { held = false; });
+    });
+    live.parentNode.addEventListener('pointerdown', () => { if (playing) rest(); });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .4 }).observe(box);
+    const bow = s => { // One curved arrow beside the marker
+      const [x, y] = polar(300, 300, 319, -90 + 34 * s), t = (34 * s + (s < 0 ? 180 : 0)) * Math.PI / 180, wing = k => [(x - 15 * Math.cos(t + k)).toFixed(1), (y - 15 * Math.sin(t + k)).toFixed(1)];
+      return `M${polar(300, 300, 319, -90 + 9 * s)}A319 319 0 0 ${s > 0 ? 1 : 0} ${x} ${y}M${wing(.62)}L${x} ${y}L${wing(-.62)}`;
+    };
+    $('arcs').setAttribute('d', bow(1) + bow(-1));
+
     turn.addEventListener('keydown', e => {
       const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!d) return;
-      e.preventDefault(); step(d); nums[mod(pos)].focus({ preventScroll: true });
+      e.preventDefault(); taken(); step(d); nums[mod(pos)].focus({ preventScroll: true });
     });
 
-    /* Drag anywhere on the watch face to turn it. A press that hardly moves counts as a click. */
+    /* Drag the ring to turn it, or swipe across the glass. A press that hardly moves counts as a click. */
     let drag = null, moved = false;
     const angle = e => { const r = box.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
-    box.addEventListener('pointerdown', e => { if (e.target.closest('.pusher') || e.button) return; drag = { a: angle(e), rot, x: e.clientX, y: e.clientY }; moved = false; });
+    box.addEventListener('pointerdown', e => { if (e.target.closest('.pusher, .crown, .cue') || e.button) return; rest(); drag = { a: angle(e), x: e.clientX, y: e.clientY, last: e.clientX, swipe: !!e.target.closest('.glass') }; moved = false; });
     addEventListener('pointermove', e => {
       if (!drag) return;
       if (!moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+      if (!moved) taken();
       moved = true; box.classList.add('grab');
-      const a = angle(e); let d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
-      drag.a = a; setRot(rot + d, true);
+      const a = angle(e); let d = drag.swipe ? (e.clientX - drag.last) * 60 / box.offsetWidth * 1.6 : a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+      drag.a = a; drag.last = e.clientX; setRot(rot + d, true);
       const n = Math.round(-rot / 30); if (n !== pos) { const dir = Math.sign(n - pos); pos = n; show(mod(n), dir); }
     });
     const end = () => { if (!drag) return; drag = null; box.classList.remove('grab'); if (moved) setRot(-pos * 30); };
     addEventListener('pointerup', end); addEventListener('pointercancel', end);
-    turn.addEventListener('click', e => { const b = e.target.closest('.num'); if (b && !moved) to(+b.dataset.n); moved = false; });
+    turn.addEventListener('click', e => { const b = e.target.closest('.num'); if (b && !moved) { taken(); to(+b.dataset.n); } moved = false; });
     box.addEventListener('dragstart', e => e.preventDefault());
 
     box.style.setProperty('--sec', -tripoli().s + 's');
@@ -76,6 +118,7 @@
     if (fx) {
       setRot(150, true); void turn.offsetWidth;
       requestAnimationFrame(() => requestAnimationFrame(() => { turn.classList.add('wind'); setRot(0); setTimeout(() => turn.classList.remove('wind'), 2000); }));
+      play(2500);
     }
     // The other dials load once the page is idle, so turning the bezel feels instant.
     addEventListener('load', () => setTimeout(() => W.forEach((w, i) => { if (i) new Image().src = `images/dial-${String(i).padStart(2, '0')}.webp`; }), 1200));

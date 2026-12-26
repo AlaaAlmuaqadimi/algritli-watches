@@ -3,7 +3,9 @@
   const root = document.documentElement, $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)];
   const W = window.WATCHES, M = window.Mechanics, form = $('form'), calm = !M.fx;
   const waLink = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
-  const dial = i => `images/dial-${String(i).padStart(2, '0')}.webp`;
+  const two = i => String(i).padStart(2, '0');
+  const RING = 12; // Watches on the hero bezel, and the ones the collection opens with
+  const photo = i => i < RING ? `images/dial-${two(i)}.webp` : `images/watch-${two(i)}${W[i].broad ? '-m' : ''}.webp`;
 
   /* ---------- Language ---------- */
   const AR = { title: document.title };
@@ -17,9 +19,9 @@
 
   /* ---------- Collection ---------- */
   $('grid').innerHTML = W.map((w, i) => {
-    const n = String(i).padStart(2, '0'), large = w.big || w.wide;
-    const src = large ? `src="images/watch-${n}-m.webp" srcset="images/watch-${n}-m.webp 640w, images/watch-${n}.webp 1120w" sizes="(max-width: 800px) 92vw, ${w.big ? '42vw' : '22vw'}" width="1120" height="1400"` : `src="images/watch-${n}.webp" width="720" height="900"`;
-    return `<li class="item rise${w.big ? ' big' : ''}${w.wide ? ' wide' : ''}" data-kind="${w.kind}">
+    const n = two(i), shape = ['big', 'wide', 'broad'].find(k => w[k]) || '';
+    const src = (shape ? `src="images/watch-${n}-m.webp" srcset="images/watch-${n}-m.webp 640w, images/watch-${n}.webp 1120w" sizes="(max-width: 900px) 92vw, ${shape === 'wide' ? '20vw' : '40vw'}" width="1120" height="${w.broad ? 640 : 1400}"` : `src="images/watch-${n}.webp" width="720" height="900"`) + (w.at ? ` style="object-position:${w.at}"` : '');
+    return `<li class="item rise ${shape}" data-kind="${w.kind}">
       <div class="shot"><img loading="lazy" ${src} alt=""></div>
       <h3><bdi lang="en">${w.brand}</bdi></h3><p></p>
       <button class="link" type="button" data-pick="${i}"></button></li>`;
@@ -43,7 +45,8 @@
     });
     all('.num').forEach((b, i) => b.setAttribute('aria-label', label(i)));
     const chosen = $('watch').value || '0';
-    $('watch').innerHTML = W.map((w, i) => `<option value="${i}">${label(i)}</option>`).join('') + `<option value="other">${d().other}</option>`;
+    const group = (kind, name) => `<optgroup label="${name}">${W.map((w, i) => w.kind === kind ? `<option value="${i}">${label(i)}</option>` : '').join('')}</optgroup>`;
+    $('watch').innerHTML = group('w', t('fWomen')) + group('m', t('fMen')) + `<option value="other">${d().other}</option>`;
     $('watch').value = chosen;
     if (clock) $('open-now').textContent = clock.isOpen ? d().open : d().shut.replace('{t}', d().at[clock.key]);
     if (keep) {
@@ -92,10 +95,21 @@
   [$('hero-actions'), $('order'), $('closing')].forEach(e => barIO.observe(e));
 
   /* ---------- Filters ---------- */
+  let whole = false;
+  function sift(f) {
+    items.forEach((li, i) => { li.hidden = f === 'all' ? !whole && i >= RING : li.dataset.kind !== f; });
+    $('more').hidden = whole || f !== 'all';
+  }
+  sift('all');
+  $('more').addEventListener('click', () => {
+    whole = true; sift('all');
+    items.slice(RING).forEach(li => { li.classList.remove('in'); rise.unobserve(li); rise.observe(li); });
+    items[RING].querySelector('button').focus({ preventScroll: true });
+  });
   all('[data-filter]').forEach(b => b.addEventListener('click', () => {
     all('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
     const f = b.dataset.filter; $('grid').dataset.show = f;
-    items.forEach(li => { li.hidden = f !== 'all' && li.dataset.kind !== f; li.classList.remove('in'); });
+    sift(f); items.forEach(li => li.classList.remove('in'));
     void $('grid').offsetWidth;
     items.filter(li => !li.hidden).forEach((li, i) => { li.style.setProperty('--d', i * 45 + 'ms'); li.classList.add('in'); });
   }));
@@ -130,9 +144,9 @@
     return out.join('\n');
   }
   function update() {
-    const fix = val('need') === 'fix', src = fix || val('watch') === 'other' ? 'images/dial-service.webp' : dial(+val('watch') || 0), img = $('pick-img');
+    const fix = val('need') === 'fix', src = fix || val('watch') === 'other' ? 'images/dial-service.webp' : photo(+val('watch') || 0), img = $('pick-img');
     form.dataset.need = val('need');
-    if (!img.src.endsWith(src)) { img.src = src; img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap'); }
+    if (!img.src.endsWith(src)) { img.src = src; img.style.objectPosition = (!fix && W[val('watch')] || {}).at || ''; img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap'); }
     const m = message();
     $('bubble').textContent = m; $('send').href = waLink(m);
   }
@@ -152,7 +166,7 @@
   $('ask-gift').addEventListener('click', () => { form.elements.need.value = 'buy'; form.elements.gift.checked = true; toForm(); });
 
   /* ---------- Start ---------- */
-  M.bezel(paintNow);
+  M.bezel(paintNow, W.slice(0, RING));
   M.exploded();
   clock = M.hours();
   M.arch();
