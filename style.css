@@ -195,15 +195,44 @@ html:not(.fx) .crown { pointer-events: none; }
 .watches { padding-block: 104px 112px; }
 .watches-head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 64px; align-items: end; margin-block-end: 48px; }
 .watches-head p { color: var(--ink-soft); }
-.filters { display: flex; gap: 4px; grid-column: 1 / -1; margin-block-start: 16px; border-block-end: 1px solid #c3c4c5; }
+/* Brand circles: small dials. Choosing one lights its minute track all the way round. */
+@property --sweep { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.makes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; scroll-margin-top: 28px; }
+.make { --sweep: 0deg; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 0; min-width: 0; }
+.make::before { content: ""; position: absolute; inset-block-start: 0; left: 50%; width: 18px; height: 12px; margin-left: -9px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: 0; transform: translateY(-10px); transition: opacity .4s var(--ease), transform .6s var(--click); }
+.face {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; transition: --sweep .7s var(--ease), box-shadow .4s var(--ease);
+  background: conic-gradient(from 25deg, #0d0d0f, #26262a, #0d0d0f 22%, #1d1d20 45%, #0b0b0c 58%, #28282c 76%, #0d0d0f); box-shadow: 0 0 0 1px #2c2c30, 0 18px 30px -18px rgb(0 0 0 / .55);
+}
+.face::before, .face::after { content: ""; position: absolute; inset: 4%; border-radius: 50%; }
+.face::before { background: repeating-conic-gradient(from -.7deg, #77715f 0 1.4deg, transparent 0 6deg); mask: radial-gradient(closest-side, transparent 91%, #000 92%); }
+.face::after { background: repeating-conic-gradient(from -.7deg, var(--champagne-hi) 0 1.4deg, transparent 0 6deg); mask: conic-gradient(from -1deg, #000 var(--sweep), transparent 0), radial-gradient(closest-side, transparent 88%, #000 89%); mask-composite: intersect; }
+.face img { width: 64%; max-height: 56%; object-fit: contain; transition: transform .7s var(--ease); }
+.make:hover { --sweep: 90deg; }
+.make:hover .face img { transform: scale(1.05); }
+.make:active .face { scale: .98; }
+.make[aria-pressed=true] { --sweep: 361deg; }
+.make[aria-pressed=true] .face { box-shadow: 0 0 0 3px var(--champagne-lo), 0 22px 34px -18px rgb(0 0 0 / .6); transition: --sweep 1.3s cubic-bezier(.5, 0, .2, 1), box-shadow .4s var(--ease); }
+.make[aria-pressed=true]::before { opacity: 1; transform: none; }
+.make:focus-visible { outline: none; }
+.make:focus-visible .face { outline: 2px solid var(--ink); outline-offset: 6px; }
+.make-name { color: var(--ink-soft); font-size: 1rem; font-weight: 500; line-height: 1.4; text-align: center; transition: color .3s var(--ease); }
+.make-name small { display: block; font-size: .875rem; font-weight: 400; }
+.make:hover .make-name, .make[aria-pressed=true] .make-name { color: var(--ink); }
+
+.filters { display: flex; gap: 4px; margin-block: 40px 40px; border-block-end: 1px solid #c3c4c5; }
+.make-now { display: none; }
+.filters button:disabled { opacity: .4; pointer-events: none; }
 .filters button { position: relative; min-height: 48px; padding: 8px 20px; color: var(--ink-soft); font-weight: 500; transition: color .3s var(--ease); }
 .filters small { font-size: .8125rem; font-weight: 400; opacity: .8; }
 .filters button::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; height: 3px; background: var(--ink); transform: scaleX(0); transition: transform .5s var(--ease); }
 .filters button:hover, .filters [aria-pressed=true] { color: var(--ink); }
 .filters [aria-pressed=true]::after { transform: scaleX(1); }
 .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-flow: dense; gap: 44px 20px; }
-.grid:not([data-show=all]) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.item { display: flex; flex-direction: column; min-width: 0; }
+.grid:not([data-make=all]) h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* The chosen circle already names the brand */
+.grid:not([data-make=all]) .item p { margin-block-start: 12px; color: var(--ink); font-size: 1rem; }
+.grid[data-count="1"] { grid-template-columns: minmax(0, 360px); justify-content: center; }
+.item { position: relative; display: flex; flex-direction: column; min-width: 0; }
 .grid[data-show=all] .big { grid-column: span 2; grid-row: span 2; }
 .shot { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--pearl-2); }
 .grid[data-show=all] .broad { grid-column: span 2; }
@@ -414,8 +443,8 @@ details p { max-width: 40rem; padding-block-end: 24px; color: var(--ink-soft); }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1100px) {
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .grid:not([data-show=all]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid:not([data-count="1"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .makes { gap: 16px; } .make-name { font-size: .9375rem; }
   .grid[data-show=all] .big { grid-column: auto; grid-row: auto; } .grid[data-show=all] .big .shot { aspect-ratio: 4 / 5; flex: none; } .grid[data-show=all] .big h3 { font-size: 1.25rem; }
   h1 { font-size: 3.75rem; } :lang(en) h1 { font-size: 3rem; }
   .hero-grid { column-gap: 40px; }
@@ -447,7 +476,13 @@ details p { max-width: 40rem; padding-block-end: 24px; color: var(--ink-soft); }
 
   .watches { padding-block: 72px; }
   .watches-head { grid-template-columns: 1fr; margin-block-end: 32px; }
-  .grid, .grid:not([data-show=all]) { grid-template-columns: 1fr 1fr; gap: 32px 14px; }
+  .grid { gap: 32px 14px; } .grid:not([data-count="1"]) { grid-template-columns: 1fr 1fr; }
+  .makes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; max-width: 560px; margin-inline: auto; }
+  .make { gap: 10px; padding-block-start: 16px; } .make-name { font-size: .875rem; } .make-name small { font-size: .8125rem; }
+  .make-now { display: block; margin-block-start: 28px; font-size: 1.75rem; text-align: start; }
+  .filters { margin-block: 28px 28px; } .make-now:not([hidden]) + .filters { margin-block-start: 8px; }
+  .filters, .make-now { scroll-margin-top: -14px; }
+  .grid:not([data-make=all]) .item p { font-size: .9375rem; }
   .grid[data-show=all] :is(.big, .wide, .broad) { grid-column: 1 / -1; }
   .grid[data-show=all] :is(.big, .wide) .shot { aspect-ratio: 1; flex: none; }
   .grid[data-show=all] .broad .shot { aspect-ratio: 7 / 4; flex: none; }

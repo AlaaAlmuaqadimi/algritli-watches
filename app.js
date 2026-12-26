@@ -4,11 +4,12 @@
   const W = window.WATCHES, M = window.Mechanics, form = $('form'), calm = !M.fx;
   const waLink = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
   const two = i => String(i).padStart(2, '0');
+  const makeOf = W.map(w => window.MAKES.find(m => w.brand.startsWith(m.name)).id);
   const RING = 12; // Watches on the hero bezel, and the ones the collection opens with
   const photo = i => i < RING ? `images/dial-${two(i)}.webp` : `images/watch-${two(i)}${W[i].broad ? '-m' : ''}.webp`;
 
   /* ---------- Language ---------- */
-  const AR = { title: document.title };
+  const AR = { title: document.title, allMakes: 'كل الماركات' };
   all('[data-i]').forEach(e => { AR[e.dataset.i] = e.textContent; });
   all('[data-i-alt]').forEach(e => { AR[e.dataset.iAlt] = e.alt; });
   all('[data-i-label]').forEach(e => { AR[e.dataset.iLabel] = e.getAttribute('aria-label'); });
@@ -21,12 +22,18 @@
   $('grid').innerHTML = W.map((w, i) => {
     const n = two(i), shape = ['big', 'wide', 'broad'].find(k => w[k]) || '';
     const src = (shape ? `src="images/watch-${n}-m.webp" srcset="images/watch-${n}-m.webp 640w, images/watch-${n}.webp 1120w" sizes="(max-width: 900px) 92vw, ${shape === 'wide' ? '20vw' : '40vw'}" width="1120" height="${w.broad ? 640 : 1400}"` : `src="images/watch-${n}.webp" width="720" height="900"`) + (w.at ? ` style="object-position:${w.at}"` : '');
-    return `<li class="item rise ${shape}" data-kind="${w.kind}">
+    return `<li class="item rise ${shape}">
       <div class="shot"><img loading="lazy" ${src} alt=""></div>
       <h3><bdi lang="en">${w.brand}</bdi></h3><p></p>
       <button class="link" type="button" data-pick="${i}"></button></li>`;
   }).join('');
   const items = all('.item');
+  $('makes').innerHTML = [{ id: 'all' }, ...window.MAKES].map(m => {
+    const n = m.name ? makeOf.filter(x => x === m.id).length : W.length;
+    return `<button class="make rise" type="button" data-make="${m.id}" aria-pressed="${!m.name}">
+      <span class="face"><img src="images/${m.name ? 'make-' + m.id : 'logo'}.webp" alt=""></span>
+      <span class="make-name">${m.name ? `<bdi lang="en">${m.name}</bdi>` : '<span id="all-makes"></span>'} <small>${n}</small></span></button>`;
+  }).join('');
 
   function setLang(next, keep) {
     lang = next;
@@ -37,6 +44,7 @@
     all('[data-i-label]').forEach(e => e.setAttribute('aria-label', t(e.dataset.iLabel)));
     $('lang').textContent = lang === 'en' ? 'العربية' : 'English';
     $('lang').lang = lang === 'en' ? 'ar' : 'en';
+    $('all-makes').textContent = t('allMakes');
     all('[data-wa]').forEach(a => { a.href = waLink(d().hello); });
     items.forEach((li, i) => {
       li.querySelector('p').textContent = W[i][lang];
@@ -45,8 +53,8 @@
     });
     all('.num').forEach((b, i) => b.setAttribute('aria-label', label(i)));
     const chosen = $('watch').value || '0';
-    const group = (kind, name) => `<optgroup label="${name}">${W.map((w, i) => w.kind === kind ? `<option value="${i}">${label(i)}</option>` : '').join('')}</optgroup>`;
-    $('watch').innerHTML = group('w', t('fWomen')) + group('m', t('fMen')) + `<option value="other">${d().other}</option>`;
+    const group = m => `<optgroup label="${m.name}">${W.map((w, i) => makeOf[i] === m.id ? `<option value="${i}">${label(i)}</option>` : '').join('')}</optgroup>`;
+    $('watch').innerHTML = window.MAKES.map(group).join('') + `<option value="other">${d().other}</option>`;
     $('watch').value = chosen;
     if (clock) $('open-now').textContent = clock.isOpen ? d().open : d().shut.replace('{t}', d().at[clock.key]);
     if (keep) {
@@ -94,25 +102,42 @@
   });
   [$('hero-actions'), $('order'), $('closing')].forEach(e => barIO.observe(e));
 
-  /* ---------- Filters ---------- */
-  let whole = false;
-  function sift(f) {
-    items.forEach((li, i) => { li.hidden = f === 'all' ? !whole && i >= RING : li.dataset.kind !== f; });
-    $('more').hidden = whole || f !== 'all';
+  /* ---------- Brands and filters ---------- */
+  let make = 'all', kind = 'all', whole = false;
+  const fits = (i, k) => (make === 'all' || makeOf[i] === make) && (k === 'all' || W[i].kind === k);
+  function sift() {
+    const mixed = make === 'all' && kind === 'all'; // Only the full collection uses the larger tiles
+    items.forEach((li, i) => { li.hidden = !fits(i, kind) || (mixed && !whole && i >= RING); });
+    Object.assign($('grid').dataset, { show: mixed ? 'all' : 'some', make, count: items.filter(li => !li.hidden).length });
+    all('[data-make]').forEach(b => { if (b.matches('button')) b.setAttribute('aria-pressed', b.dataset.make === make); });
+    all('[data-filter]').forEach(b => {
+      const n = W.filter((w, i) => fits(i, b.dataset.filter)).length;
+      b.setAttribute('aria-pressed', b.dataset.filter === kind); b.disabled = !n; b.querySelector('small').textContent = n;
+    });
+    $('more').hidden = !mixed || whole;
+    $('again').hidden = $('make-now').hidden = make === 'all';
+    $('make-now').textContent = (window.MAKES.find(m => m.id === make) || {}).name || '';
   }
-  sift('all');
+  function reveal() {
+    items.forEach(li => { li.classList.remove('in'); rise.unobserve(li); });
+    void $('grid').offsetWidth;
+    items.filter(li => !li.hidden).forEach(li => rise.observe(li));
+  }
+  const glide = e => e.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  sift();
+  $('makes').addEventListener('click', e => {
+    const b = e.target.closest('.make'); if (!b) return;
+    make = b.dataset.make; kind = 'all'; sift(); reveal();
+    // On a small screen the watches start below the fold, so bring them up.
+    if ($('grid').getBoundingClientRect().top > innerHeight * .6) glide(innerWidth > 900 ? $('makes') : make === 'all' ? $('filters') : $('make-now'));
+  });
+  all('[data-filter]').forEach(b => b.addEventListener('click', () => { kind = b.dataset.filter; sift(); reveal(); }));
   $('more').addEventListener('click', () => {
-    whole = true; sift('all');
+    whole = true; sift();
     items.slice(RING).forEach(li => { li.classList.remove('in'); rise.unobserve(li); rise.observe(li); });
     items[RING].querySelector('button').focus({ preventScroll: true });
   });
-  all('[data-filter]').forEach(b => b.addEventListener('click', () => {
-    all('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    const f = b.dataset.filter; $('grid').dataset.show = f;
-    sift(f); items.forEach(li => li.classList.remove('in'));
-    void $('grid').offsetWidth;
-    items.filter(li => !li.hidden).forEach((li, i) => { li.style.setProperty('--d', i * 45 + 'ms'); li.classList.add('in'); });
-  }));
+  $('again').addEventListener('click', () => { glide($('makes')); document.querySelector('.make[aria-pressed=true]').focus({ preventScroll: true }); });
 
   /* ---------- Tagline, word by word ---------- */
   let wordIO;

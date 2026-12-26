@@ -1,4 +1,4 @@
-/* The thirty watches. The first twelve sit on the hero bezel in clock order from XII; photo i is images/watch-i.webp.
+/* The seventy photos. The first twelve sit on the hero bezel in clock order from XII; photo i is images/watch-i.webp.
    Descriptions say only what the photo shows. tone = the deep version of the dial colour that the hero takes on.
    big, wide, broad = larger tiles in the collection. at = where the watch sits in a landscape photo. */
 window.WATCHES = [
@@ -31,7 +31,47 @@ window.WATCHES = [
   { brand: 'Bigotti', kind: 'w', ar: 'مينا أزرق سماوي وإطار ذهبي مسنّن', en: 'Sky blue dial, fluted gold bezel' },
   { brand: 'Bigotti', kind: 'w', ar: 'مينا أبيض مشعّ وإطار ذهبي مضلّع', en: 'White sunray dial, faceted gold bezel' },
   { brand: 'Freelook', kind: 'w', ar: 'ذهبية بمينا زيتي داكن', en: 'All gold, dark olive dial' },
-  { brand: 'Bigotti', kind: 'w', ar: 'مربّعة بمينا فضي، فضي وذهبي', en: 'Square case, silver dial, silver and gold' }
+  { brand: 'Bigotti', kind: 'w', ar: 'مربّعة بمينا فضي، فضي وذهبي', en: 'Square case, silver dial, silver and gold' },
+  { brand: 'Freelook', kind: 'w', ar: 'إطار مضلّع مرصّع ومينا فضي وسوار ستيل', en: 'Faceted stone set bezel, silver dial, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا أبيض وزجاج مضلّع، فضي وروز غولد', en: 'White dial, faceted glass, steel and rose gold' },
+  { brand: 'Bigotti', kind: 'w', ar: 'ذهبية بإطار مضلّع وأرقام رومانية', en: 'All gold, faceted bezel, Roman numerals' },
+  { brand: 'Daniel Klein', kind: 'm', ar: 'متعددة العدادات بمينا كحلي وسير أسود', en: 'Navy multi dial, black strap' },
+  { brand: 'Freelook', kind: 'w', ar: 'مينا فضي وسوار شبك ذهبي', en: 'Silver dial, gold mesh bracelet' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا فيروزي وإطار مسنّن وسوار ستيل', en: 'Turquoise dial, fluted bezel, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'ذهبية بمينا فضي ونافذة تاريخ', en: 'Gold, silver dial, date window' },
+  { brand: 'Santa Barbara Polo', kind: 'w', ar: 'علبة برميلية بمينا فضي، فضي وذهبي', en: 'Barrel case, silver dial, silver and gold' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا أسود وإطار بأرقام رومانية وسوار ستيل', en: 'Black dial, Roman numeral bezel, steel bracelet' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا فضي وإطار مرصّع، فضي وذهبي', en: 'Silver dial, stone set bezel, silver and gold' },
+  { brand: 'Freelook', kind: 'w', ar: 'إطار روز غولد مرصّع وسوار شبك فضي', en: 'Stone set rose gold bezel, silver mesh bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'زجاج وردي مضلّع وسوار شبك فضي', en: 'Faceted pink glass, silver mesh bracelet' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا فضي وإطار مسنّن، فضي وروز غولد', en: 'Silver dial, fluted bezel, steel and rose gold' },
+  { brand: 'Daniel Klein', kind: 'm', ar: 'متعددة العدادات بمينا أسود وإطار مرقّم', en: 'Black multi dial, numbered bezel' },
+  { brand: 'Freelook', kind: 'w', ar: 'متعددة العدادات بمينا فضي، فضي وذهبي', en: 'Silver multi dial, silver and gold' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مستطيلة بمينا فضي وسوار ستيل', en: 'Rectangular, silver dial, steel bracelet' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مينا فضي وإطار مرصّع وسوار ستيل', en: 'Silver dial, stone set bezel, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا أسود بأرقام رومانية، ذهبية مرصّعة', en: 'Black dial, Roman numerals, stone set gold bezel' },
+  { brand: 'Freelook', kind: 'w', ar: 'مينا فضي وإطار مرصّع، فضي وذهبي', en: 'Silver dial, stone set bezel, silver and gold' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا فضي مشعّ، فضي وروز غولد', en: 'Silver sunray dial, steel and rose gold' },
+  { brand: 'Bigotti', kind: 'w', ar: 'ذهبية بمينا فضي وإطار مرصّع', en: 'Gold, silver dial, stone set bezel' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا فضي بخط من الفصوص وسوار شبك', en: 'Silver dial with a line of stones, mesh bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا شمباني وإطار مرصّع، فضي وذهبي', en: 'Champagne dial, stone set bezel, silver and gold' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مربّعة بمينا أبيض وإطار مرصّع', en: 'Square case, white dial, stone set bezel' },
+  { brand: 'Freelook', kind: 'w', ar: 'مينا صدفي وإطار مربّع مرصّع وسوار ستيل', en: 'Pearl toned dial, square stone set bezel, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا أسود مشعّ وسوار ستيل', en: 'Black sunray dial, steel bracelet' },
+  { brand: 'Bigotti', kind: 'w', ar: 'ستيل بإطار مضلّع وأرقام رومانية', en: 'Steel, faceted bezel, Roman numerals' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا رمادي وسوار فضي وذهبي', en: 'Grey dial, silver and gold bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'ذهبية بمينا أبيض منقوش', en: 'Gold, textured white dial' },
+  { brand: 'Bigotti', kind: 'w', ar: 'مربّعة بمينا فضي، فضي وذهبي، صورة ثانية', en: 'Square case, silver dial, silver and gold, second photo' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا فضي وسوار شبك روز غولد', en: 'Silver dial, rose gold mesh bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا أزرق فاتح وسوار شبك فضي', en: 'Pale blue dial, silver mesh bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مستطيلة بمينا أسود وأرقام رومانية', en: 'Rectangular, black dial, Roman numerals' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا فضي مشعّ، فضي وذهبي', en: 'Silver sunray dial, silver and gold' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا فضي وتاريخ عند السادسة وسوار ستيل', en: 'Silver dial, date at six, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'مينا أسود وإطار بأرقام رومانية، صورة ثانية', en: 'Black dial, Roman numeral bezel, second photo' },
+  { brand: 'Daniel Klein', kind: 'm', ar: 'متعددة العدادات بمينا أزرق وسوار ستيل', en: 'Blue multi dial, steel bracelet' },
+  { brand: 'Daniel Klein', kind: 'w', ar: 'بيضاوية بمينا أزرق فاتح وسوار ذهبي', en: 'Oval case, pale blue dial, gold bracelet' },
+  { brand: 'Freelook', kind: 'w', ar: 'مينا أبيض بعقارب زرقاء وإطار مرصّع', en: 'White dial, blue hands, stone set bezel' },
+  { brand: 'Daniel Klein', kind: 'm', ar: 'مينا أزرق وسوار شبك داكن', en: 'Blue dial, dark mesh bracelet' }
 ];
 
 /* Text the code composes, in both languages. */
@@ -59,6 +99,12 @@ window.DYN = {
 };
 
 /* English for everything written in index.html. */
+/* The brand circles, in order. A watch belongs to the brand its name starts with; the logo is images/make-id.webp. */
+window.MAKES = [
+  { id: 'dk', name: 'Daniel Klein' }, { id: 'bg', name: 'Bigotti' }, { id: 'fl', name: 'Freelook' },
+  { id: 'sb', name: 'Santa Barbara Polo' }, { id: 'st', name: 'Sergio Tacchini' }
+];
+
 window.EN = {
   title: 'Abnaa Al Gritli Watches: original watches with a two year warranty',
   skip: 'Skip to content', notice: 'A proposed design, not the shop’s official site.',
@@ -69,9 +115,9 @@ window.EN = {
   heroSub: 'International brands for men and women, from the Abnaa Al Gritli shop in Ben Ashour, Tripoli. Gift wrapping is free, and delivery reaches every city in Libya.',
   prev: 'Previous watch', next: 'Next watch', ringLabel: 'Choose a watch from the bezel',
   heroAll: 'See all the watches', ringHint: 'Drag the bezel to change the watch', spin: 'Automatic rotation',
-  watchesH: 'Thirty watches from the shop',
-  watchesP: 'The photos come from Abnaa Al Gritli. There are more models in store, and price and availability are confirmed on WhatsApp.',
-  filterLabel: 'Filter watches', fAll: 'All', fWomen: 'Women', fMen: 'Men', more: 'Show all 30 watches',
+  watchesH: 'The shop’s watches, by brand',
+  watchesP: 'Choose a logo to see that brand’s watches. The photos come from Abnaa Al Gritli, and price and availability are confirmed on WhatsApp.',
+  filterLabel: 'Filter watches', fAll: 'All', fWomen: 'Women', fMen: 'Men', more: 'Show all 70 photos', again: 'Choose another brand', makesLabel: 'Brands', allMakes: 'All brands',
   tagLabel: 'After the sale',
   tagline: 'You buy a good watch once. After that it needs a battery, a bracelet that fits, and hands that know it. All of that is here, in the same place.',
   shopH: 'Care for every part of the watch',
@@ -102,5 +148,5 @@ window.EN = {
   q5: 'I bought my watch elsewhere. Can you repair it?', a5: 'The shop advertises repairs, batteries and straps for every type of watch. Mentioning the brand and the fault speeds up the answer.',
   q6: 'Are the watches water resistant?', a6: 'Several models are described as water and rust resistant, including the Freelook range. The rating differs between models, so ask before you swim with one.',
   endH: 'Which one is yours?', endP: 'One message is enough to learn the price and availability.',
-  legal: 'An unofficial proposal. The name, logo and photos belong to Abnaa Al Gritli, and brand names belong to their owners. This site collects no data and uses no trackers.'
+  legal: 'An unofficial proposal. The name, logo and photos belong to Abnaa Al Gritli, and brand names and logos belong to their owners. This site collects no data and uses no trackers.'
 };

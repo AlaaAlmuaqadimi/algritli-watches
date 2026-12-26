@@ -14,7 +14,7 @@ A bilingual (Arabic and English) landing page for a watch shop in Ben Ashour, Tr
 | File | What it holds |
 |---|---|
 | `index.html` | الصفحة والنص العربي · page structure and the Arabic text |
-| `data.js` | النص الإنجليزي وقائمة الساعات · English text and the list of watches |
+| `data.js` | النص الإنجليزي وقائمة الساعات والماركات · English text, the watches and the brands |
 | `app.js` | اللغة والنموذج ورقم واتساب (`PHONE`) · language, order form, WhatsApp number |
 | `mechanics.js` | الإطار الدوّار وطبقات الساعة وأوقات الدوام · bezel, exploded watch, opening hours |
 | `style.css` | الألوان والتنسيق · colours and layout |
